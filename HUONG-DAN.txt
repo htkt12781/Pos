@@ -1,0 +1,17 @@
+ĐƯA POS LÊN https://tool-three-mu.vercel.app (project "tool", team 12781)
+
+Cách 1 - Vercel CLI (khoảng 2 phút)
+  1. npm i -g vercel
+  2. Mở terminal trong thư mục này (có index.html), chạy:  vercel login
+  3. vercel link    -> chọn team "12781", project hiện có "tool"
+  4. vercel --prod
+  Link vẫn là tool-three-mu.vercel.app
+
+Cách 2 - Git: đưa index.html + vercel.json vào repo đã nối với project "tool", push là tự deploy.
+
+Kiểm tra sau deploy:
+  - Ô "🔍 2. SO SÁNH GIÁ ĐỐI THỦ" đang thu gọn, bấm để mở.
+  - Chọn "ĐMX + Chợ Lớn" hoặc "ĐMX + Viettel + FPT" rồi Tìm giá: chỉ hiện đúng các website đã chọn.
+  - Nút "Lưu đơn" (gửi Sheet LichSuTuVan), "Lưu đơn tạm" (thêm vào đơn), "📷 Chụp ảnh".
+  - Cài đặt (1234): Link Apps Script đã điền sẵn.
+Nếu có sự cố: Vercel > tool > Deployments > bản trước > Promote to Production.
