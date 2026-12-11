@@ -217,8 +217,7 @@
           <div class="flex justify-between gap-2"><span>Tổng gói Bảo hiểm (Thợ / PVI / %):</span><b id="sumIns">0 đ</b></div>
           <div id="gopSummaryRows" class="hidden bg-blue-50 rounded p-2 space-y-1">
             <div class="flex justify-between"><span id="lblNtcSummary"></span><span id="lblPrepayPct"></span></div>
-            <div class="flex justify-between"><span>BH &amp; dịch vụ (tiền mặt, không góp):</span><b id="sumCashExtra">0 đ</b></div>
-            <div class="flex justify-between"><span>Phải thanh toán ngay (trả trước máy + BH/DV):</span><b id="sumPrepay">0 đ</b></div>
+            <div class="flex justify-between"><span>Trả trước (tiền máy; BH/DV tiền mặt trong ngoặc):</span><b id="sumPrepay">0 đ</b></div>
             <div class="flex justify-between"><span>Góp mỗi tháng:</span><b id="sumMonthly">0 đ / tháng</b></div>
           </div>
           <div class="flex justify-between"><span>Tổng đơn (Tiền mặt):</span><b id="sumCashTotal">0 đ</b></div>
@@ -782,8 +781,7 @@ const monthly = lamTron((loan / months) + (loan * (rate / 100)) + feeTh);
 grandTotal = upfront + (monthly * months);
 document.getElementById("lblNtcSummary").innerText = `Trả góp (${ntc} - ${months}T):`;
 document.getElementById("lblPrepayPct").innerText = `TT ${pctActual}% tiền máy`;
-document.getElementById("sumCashExtra").innerText = fmtMoney(cashExtra);
-document.getElementById("sumPrepay").innerText = fmtMoney(upfront);
+document.getElementById("sumPrepay").innerText = fmtMoney(prepay) + (cashExtra > 0 ? " (+" + fmtMoney(cashExtra) + " BH/DV)" : "");
 document.getElementById("sumMonthly").innerText = fmtMoney(monthly) + " / tháng";
 if (document.getElementById("laiSuatPct").value === "" || document.getElementById("phiThuHo").value === "") {
 document.getElementById("sumMonthly").innerText = "Chưa nhập lãi suất / phí";
