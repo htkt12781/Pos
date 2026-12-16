@@ -11,6 +11,12 @@
       body { background: white !important; padding: 0 !important; }
       .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
+    body { background: linear-gradient(180deg,#e0e7ff 0,#f1f5f9 220px) fixed; padding-bottom: 96px; }
+    @media (max-width:640px){ input,select{ font-size:16px !important; } }
+    .card-x { border-radius:18px !important; box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(37,99,235,.18) !important; }
+    .step-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:999px; background:#2563eb; color:#fff; font-size:12px; font-weight:700; margin-right:8px; }
+    .pill-btn { padding:.55rem .85rem !important; border-radius:999px !important; font-size:13px !important; }
+    #stickyBar { position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-top:1px solid #e2e8f0; box-shadow:0 -8px 24px -12px rgba(15,23,42,.25); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
     .pill-btn { transition: all 0.15s ease; user-select: none; }
     .pill-btn.active { background-color: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
     .pill-btn.pvi-active { background-color: #7c3aed; color: #fff; border-color: #7c3aed; font-weight: 600; }
@@ -23,25 +29,25 @@
 
   <div class="max-w-6xl mx-auto space-y-4">
     <!-- THANH TIÊU ĐỀ -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 px-5 py-3.5 flex flex-wrap justify-between items-center gap-3 no-print">
+    <div class="rounded-2xl shadow-lg bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 text-white px-4 py-3.5 flex flex-wrap justify-between items-center gap-3 no-print">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">ĐMX</div>
+        <div class="w-10 h-10 rounded-xl bg-white text-blue-700 flex items-center justify-center font-extrabold text-sm shadow">ĐMX</div>
         <div>
-          <h1 class="text-sm font-bold text-slate-800 uppercase">POS</h1>
-          <p id="syncBadge" class="text-[11px] text-emerald-600 font-medium">✓ Đã nạp đầy đủ 16 nhóm hàng từ File BH & Bảng giá Thay lõi T12</p>
+          <h1 class="text-base font-extrabold text-white tracking-wide">POS</h1>
+          <p id="syncBadge" class="text-[11px] text-emerald-100 font-medium">✓ Đã nạp đầy đủ 16 nhóm hàng từ File BH & Bảng giá Thay lõi T12</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-                        <button onclick="openSettings()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-lg">⚙️ Cài đặt</button>
+                        <button onclick="openSettings()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold px-3.5 py-2 rounded-xl">⚙️ Cài đặt</button>
       </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <!-- CỘT TRÁI: NHẬP THÔNG TIN SẢN PHẨM & DỊCH VỤ -->
       <div class="lg:col-span-7 space-y-4 no-print">
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="bg-white card-x border border-slate-100 p-5">
           <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
-            <h2 class="text-xs font-bold tracking-wider text-slate-500 uppercase">1. THÔNG TIN SẢN PHẨM & NHÓM HÀNG (16 NHÓM)</h2>
+            <h2 class="text-xs font-bold tracking-wider text-slate-500 uppercase"><span class="step-badge">1</span>THÔNG TIN SẢN PHẨM & NHÓM HÀNG (16 NHÓM)</h2>
             <button onclick="resetCurrentForm()" class="text-xs text-blue-600 hover:underline">Làm mới ô nhập</button>
           </div>
 
@@ -95,12 +101,13 @@
           <!-- HÀNG NÚT BẤM TÙY CHỌN -->
           <div class="mt-4 pt-3.5 border-t border-slate-100">
             <p class="text-[11px] font-semibold text-slate-400 uppercase mb-2">Chọn gói bảo hiểm & dịch vụ thay lõi:</p>
+            <div id="insPriceNote" class="text-[11px] text-slate-500 mb-2"></div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-code="BH11" onclick="togglePkg(this,'tho-active')" class="pill-btn border border-amber-300 text-amber-800 bg-amber-50/50 px-3 py-1.5 rounded-lg text-xs">BH 1-1 Thợ ĐMX</button>
               <button type="button" data-code="BHMR" onclick="togglePkg(this,'tho-active')" class="pill-btn border border-amber-300 text-amber-800 bg-amber-50/50 px-3 py-1.5 rounded-lg text-xs">BHMR Thợ ĐMX</button>
               <button type="button" data-code="BHRV" onclick="togglePkg(this,'tho-active')" class="pill-btn border border-amber-300 text-amber-800 bg-amber-50/50 px-3 py-1.5 rounded-lg text-xs">BH Rơi Vỡ Thợ</button>
-              <button type="button" data-code="BHKV" onclick="togglePkg(this,'active')" class="pill-btn border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg text-xs">BHKV (%)</button>
-              <button type="button" data-code="BVMH" onclick="togglePkg(this,'active')" class="pill-btn border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg text-xs">BV MH (%)</button>
+              <button type="button" id="btnBhkv" onclick="toggleBhkv()" class="hidden pill-btn border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg text-xs" title="Chỉ có khi bật GÓP">🏦 BHKV (khoản vay)</button>
+              <button type="button" data-code="BVMH" onclick="togglePkg(this,'active')" class="pill-btn border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg text-xs">📱 BV Màn hình</button>
               <button type="button" data-code="PVI11" onclick="togglePkg(this,'pvi-active')" class="pill-btn border border-purple-300 text-purple-700 bg-purple-50/50 px-3 py-1.5 rounded-lg text-xs">PVI BH 1-1</button>
               <button type="button" data-code="PVIMR" onclick="togglePkg(this,'pvi-active')" class="pill-btn border border-purple-300 text-purple-700 bg-purple-50/50 px-3 py-1.5 rounded-lg text-xs">PVI BH MR</button>
               <button type="button" data-code="THAYLOI" onclick="togglePkg(this,'mnn-active')" class="pill-btn border border-teal-300 text-teal-800 bg-teal-50/60 px-3 py-1.5 rounded-lg text-xs font-semibold">💧 DỊCH VỤ THAY LÕI</button>
@@ -123,16 +130,20 @@
             <div id="thoRows" class="space-y-1.5"></div>
           </div>
 
-          <!-- CHI TIẾT TỶ LỆ % BẢO HIỂM -->
-          <div id="insBox" class="hidden mt-3.5 p-3 bg-blue-50/60 border border-blue-100 rounded-lg space-y-2">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-blue-800">Gói Bảo hiểm tính theo % (Có thể chỉnh tay %):</span>
-              <select id="insBaseMode" onchange="recalcCurrent()" class="text-[11px] border border-blue-200 rounded px-2 py-0.5 bg-white">
-                <option value="KM">Tính trên Giá sau KM</option>
-                <option value="NY">Tính trên Giá niêm yết</option>
-              </select>
+          <!-- BẢO HIỂM MÀN HÌNH (theo sheet NCC PVI) -->
+          <div id="bvmhBox" class="hidden mt-3.5 p-3 bg-blue-50/60 border border-blue-100 rounded-lg space-y-2">
+            <div class="text-xs font-bold text-blue-800">Bảo hiểm màn hình (SmartPhone, máy tính bảng, laptop):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] text-slate-500">Số tiền bảo hiểm
+                <select id="bvmhAmt" onchange="recalcCurrent()" class="mt-0.5 w-full text-xs border border-blue-200 rounded px-2 py-1.5 bg-white">
+                  <option value="5000000">5.000.000 đ</option><option value="6000000">6.000.000 đ</option><option value="12000000">12.000.000 đ</option>
+                </select></label>
+              <label class="text-[11px] text-slate-500">Thời hạn
+                <select id="bvmhTerm" onchange="recalcCurrent()" class="mt-0.5 w-full text-xs border border-blue-200 rounded px-2 py-1.5 bg-white">
+                  <option value="6">6 tháng</option><option value="12">12 tháng</option>
+                </select></label>
             </div>
-            <div id="insRows" class="space-y-1.5"></div>
+            <div class="flex justify-between text-xs bg-white px-2.5 py-1.5 rounded border border-blue-100"><span class="font-medium">Phí BV màn hình:</span><b id="bvmhFee">0 đ</b></div>
           </div>
 
           <!-- CHI TIẾT NGUỒN PVI -->
@@ -217,11 +228,12 @@
           <div class="flex justify-between gap-2"><span>Tổng gói Bảo hiểm (Thợ / PVI / %):</span><b id="sumIns">0 đ</b></div>
           <div id="gopSummaryRows" class="hidden bg-blue-50 rounded p-2 space-y-1">
             <div class="flex justify-between"><span id="lblNtcSummary"></span><span id="lblPrepayPct"></span></div>
-            <div class="flex justify-between"><span>Trả trước (tiền máy; BH/DV tiền mặt trong ngoặc):</span><b id="sumPrepay">0 đ</b></div>
+            <div id="bhkvRow" class="hidden flex justify-between gap-2 text-blue-800"><span id="lblBhkv"></span><b id="sumBhkv">0 đ</b></div>
+            <div class="flex justify-between"><span>Trả trước (+ BH/DV tiền mặt):</span><b id="sumPrepay">0 đ</b></div>
             <div class="flex justify-between"><span>Góp mỗi tháng:</span><b id="sumMonthly">0 đ / tháng</b></div>
           </div>
           <div class="flex justify-between"><span>Tổng đơn (Tiền mặt):</span><b id="sumCashTotal">0 đ</b></div>
-          <div class="flex justify-between text-sm"><span>Tổng phải trả:</span><b id="sumGrandTotal" class="text-blue-700">0 đ</b></div>
+          <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3 flex justify-between items-center shadow-md"><span class="text-sm font-semibold opacity-90">Tổng phải trả</span><b id="sumGrandTotal" class="text-2xl">0 đ</b></div>
           <div class="flex justify-between"><span>Chênh lệch so với trả tiền mặt:</span><b id="sumDiff">0 đ</b></div>
           <p class="text-slate-400">• Nếu phí Bảo hiểm là 0 đ, tức là khung giá/nhóm hàng này chưa áp dụng.<br>• Giá dịch vụ Thay lõi đã tự động áp dụng mức giảm theo số năm (10% - 25%).</p>
         </div>
@@ -239,6 +251,14 @@
     </div>
   </div>
 
+  <div id="firstRun" class="hidden fixed inset-0 z-40 bg-white flex items-center justify-center p-6 text-center">
+    <div class="max-w-xs space-y-3">
+      <div class="text-4xl">⚙️</div>
+      <div class="font-bold text-base text-slate-800">Thiết lập lần đầu</div>
+      <p class="text-slate-500 text-sm">Vui lòng vào Cài đặt, nhập mật khẩu và bấm Lưu để bắt đầu sử dụng các tính năng.</p>
+      <button onclick="openSettings()" class="bg-blue-600 text-white rounded-lg px-4 py-2.5 font-semibold w-full">Mở Cài đặt</button>
+    </div>
+  </div>
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl p-5 max-w-md w-full max-h-full overflow-auto text-xs space-y-3">
       <div class="flex justify-between"><b>⚙️ CÀI ĐẶT KẾT NỐI GOOGLE SHEETS</b><button onclick="document.getElementById('settingsModal').classList.add('hidden')">✕</button></div>
@@ -247,6 +267,20 @@
     </div>
   </div>
 
+
+  <div id="stickyBar" class="no-print">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-[11px] text-slate-500 leading-tight">Tổng phải trả</div>
+        <div id="stickyTotal" class="text-xl font-extrabold text-blue-700 leading-tight">0 đ</div>
+        <div id="stickySub" class="text-[11px] text-slate-500 truncate"></div>
+      </div>
+      <div class="flex gap-2 flex-none">
+        <button onclick="captureOrder()" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700">📷 Chụp</button>
+        <button onclick="saveOrderToSheet()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow">Lưu đơn</button>
+      </div>
+    </div>
+  </div>
 <script>
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DEFAULT_CFG = { apiUrl: "https://script.google.com/macros/s/AKfycbzt6id01OqIbtelX27YEPcOdAYNdN2lS7FcPEM0uDcNalHZ1xOtGWSMDOTTTvCKx0uq/exec", password: "1234" };
@@ -436,6 +470,25 @@ let cartItems = [];
 let isGopEnabled = false;
 let prepayMode = "PCT";
 const lamTron = (n) => Math.round(Number(n || 0) / 1000) * 1000;
+let bhkvOn = false;
+const BVMH_TABLE = { 5000000: { 6: 150000, 12: 250000 }, 6000000: { 6: 200000, 12: 300000 }, 12000000: { 6: 300000, 12: 500000 } }; // sheet NCC PVI - Bảo hiểm màn hình
+function getBvmh() {
+const amt = Number(document.getElementById("bvmhAmt").value) || 5000000;
+const term = Number(document.getElementById("bvmhTerm").value) || 6;
+const base = (BVMH_TABLE[amt] || {})[term] || 0;
+return { amt, term, base, fee: apGiam("BVMH", base) };
+}
+// BHKV (Bảo hiểm khoản vay) = tỷ lệ phí x số tiền trả chậm; trả chậm <= 5 triệu lấy 5 triệu (sheet NCC PVI)
+function bhkvRate(months) { return months <= 6 ? 2.6 : months <= 9 ? 2.9 : 3.5; }
+function toggleBhkv() {
+bhkvOn = !bhkvOn;
+document.getElementById("btnBhkv").classList.toggle("active", bhkvOn);
+renderSummary();
+}
+function getInsPrice() {
+const ny = parseNum(document.getElementById("giaNiemYet").value);
+return ny > 0 ? ny : getBaseMachinePrice();
+}
 const parseNum = (v) => Number(String(v || "").replace(/\D/g, "")) || 0;
 const fmtMoney = (n) => Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
 const fmtInput = (el) => { el.value = parseNum(el.value).toLocaleString("vi-VN"); };
@@ -577,7 +630,8 @@ function recalcCurrent() {
 const nhom = document.getElementById("nhomHang").value;
 const machinePrice = getBaseMachinePrice();
 document.getElementById("specialIphoneWrap").classList.toggle("hidden", nhom !== "iPhone");
-const thoItems = getThoBreakdown(nhom, machinePrice);
+const insPrice = getInsPrice();
+const thoItems = getThoBreakdown(nhom, insPrice);
 const thoBox = document.getElementById("thoBox");
 let thoSum = 0;
 if (thoItems.length > 0) {
@@ -596,28 +650,26 @@ return `<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rou
 } else {
 thoBox.classList.add("hidden");
 }
-const insBase = document.getElementById("insBaseMode").value === "NY"
-? parseNum(document.getElementById("giaNiemYet").value) : machinePrice;
-const pctCodes = ["BHKV", "BVMH"].filter(c => activePkgs.has(c));
-const insBox = document.getElementById("insBox");
 let pctInsSum = 0;
-if (pctCodes.length > 0) {
-insBox.classList.remove("hidden");
-document.getElementById("insRows").innerHTML = pctCodes.map(c => {
-const pct = customPctMap[c] !== undefined ? customPctMap[c] : db.bieuPhiPct[c];
-const fee = apGiam(c, Math.round(insBase * (pct / 100)));
-pctInsSum += fee;
-return `<div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded border border-blue-100"> <span class="font-medium">${c}${nhanGiam(c)}:</span> <div class="flex items-center gap-2"> <input type="number" step="0.05" value="${pct}" onchange="customPctMap['${c}']=Number(this.value); recalcCurrent()" class="w-16 text-right border border-slate-300 rounded px-1.5 py-0.5 text-xs"> % <span class="font-bold text-blue-700 w-24 text-right">${fmtMoney(fee)}</span> </div> </div>`;
-}).join("");
+const bvmhBox = document.getElementById("bvmhBox");
+if (activePkgs.has("BVMH")) {
+bvmhBox.classList.remove("hidden");
+const bv = getBvmh();
+pctInsSum += bv.fee;
+document.getElementById("bvmhFee").innerText = fmtMoney(bv.fee) + nhanGiam("BVMH");
 } else {
-insBox.classList.add("hidden");
+bvmhBox.classList.add("hidden");
 }
+const hasNY = parseNum(document.getElementById("giaNiemYet").value) > 0;
+document.getElementById("insPriceNote").innerHTML = hasNY
+? `Khung giá tính bảo hiểm: <b class="text-blue-700">giá niêm yết ${fmtMoney(insPrice)}</b>`
+: `Khung giá tính bảo hiểm: <b class="text-amber-600">chưa nhập giá niêm yết, tạm dùng giá bán ${fmtMoney(insPrice)}</b>`;
 let pviFee = 0;
 [["11", "PVI11", "pvi11Box", "pvi11Select"], ["MR", "PVIMR", "pviMrBox", "pviMrSelect"]].forEach(([kind, code, boxId, selId]) => {
 const on = activePkgs.has(code);
 document.getElementById(boxId).classList.toggle("hidden", !on);
 if (!on) return;
-const validPvi = getPviList(nhom, machinePrice, kind);
+const validPvi = getPviList(nhom, insPrice, kind);
 const sel = document.getElementById(selId);
 const prev = sel.value;
 sel.innerHTML = validPvi.length ? validPvi.map(r => `<option value="${r.TenGoi}">${r.TenGoi}: ${fmtMoney(r.fee)}${r.pmh ? " (PMH " + fmtMoney(r.pmh) + ")" : ""}</option>`).join("") : `<option value="">Không có gói ${kind === "11" ? "PVI 1-1" : "PVI MR"} cho nhóm / khung giá này</option>`;
@@ -648,25 +700,21 @@ function buildCurrentItemObject() {
 const nhom = document.getElementById("nhomHang").value;
 const tenSP = document.getElementById("tenSP").value.trim() || nhom;
 const machinePrice = getBaseMachinePrice();
-const insBase = document.getElementById("insBaseMode").value === "NY"
-? parseNum(document.getElementById("giaNiemYet").value) : machinePrice;
+const insPrice = getInsPrice();
 let addons = [];
 let insSum = 0;
-getThoBreakdown(nhom, machinePrice).forEach(it => {
+getThoBreakdown(nhom, insPrice).forEach(it => {
 insSum += it.fee;
 addons.push({ label: it.label, fee: it.fee });
 });
-["BHKV", "BVMH"].forEach(c => {
-if (activePkgs.has(c)) {
-const pct = customPctMap[c] !== undefined ? customPctMap[c] : db.bieuPhiPct[c];
-const fee = apGiam(c, Math.round(insBase * (pct / 100)));
-insSum += fee;
-addons.push({ label: `${c} (${pct}%)${nhanGiam(c)}`, fee });
+if (activePkgs.has("BVMH")) {
+const bv = getBvmh();
+insSum += bv.fee;
+addons.push({ label: `BV Màn hình ${fmtMoney(bv.amt)} - ${bv.term} tháng${nhanGiam("BVMH")}`, fee: bv.fee });
 }
-});
 [["11", "PVI11", "pvi11Select"], ["MR", "PVIMR", "pviMrSelect"]].forEach(([kind, code, selId]) => {
 if (!activePkgs.has(code)) return;
-const chosen = getPviList(nhom, machinePrice, kind).find(r => r.TenGoi === document.getElementById(selId).value);
+const chosen = getPviList(nhom, insPrice, kind).find(r => r.TenGoi === document.getElementById(selId).value);
 if (chosen) {
 insSum += chosen.fee;
 addons.push({ label: chosen.TenGoi + nhanGiam(code) + (chosen.pmh ? " (PMH " + fmtMoney(chosen.pmh) + ")" : ""), fee: chosen.fee, pmh: chosen.pmh || 0 });
@@ -699,6 +747,7 @@ renderSummary();
 }
 function clearCart() {
 cartItems = [];
+bhkvOn = false; document.getElementById("btnBhkv").classList.remove("active");
 comboPct = 0;
 resetCurrentForm();
 renderSummary();
@@ -719,6 +768,8 @@ const btn = document.getElementById("btnGopToggle");
 btn.innerText = isGopEnabled ? "GÓP (Đang bật)" : "GÓP (Tắt)";
 btn.classList.toggle("active", isGopEnabled);
 document.getElementById("gopConfigPanel").classList.toggle("hidden", !isGopEnabled);
+if (!isGopEnabled) { bhkvOn = false; document.getElementById("btnBhkv").classList.remove("active"); }
+document.getElementById("btnBhkv").classList.toggle("hidden", !isGopEnabled);
 renderSummary();
 }
 function onNtcChange() {
@@ -770,12 +821,22 @@ const months = Number(document.getElementById("kyHanSelect").value) || 6;
 const rate = Number(document.getElementById("laiSuatPct").value) || 0;
 const feeTh = parseNum(document.getElementById("phiThuHo").value);
 const machineNet = Math.max(0, machineSum - comboGiam);
-const cashExtra = displayList.reduce((s, x) => s + x.serviceSum, 0) + insSum;
+let cashExtra = displayList.reduce((s, x) => s + x.serviceSum, 0) + insSum;
 let prepay = prepayMode === "PCT"
 ? Math.round(machineNet * (Number(document.getElementById("traTruocPct").value) / 100))
 : Math.min(parseNum(document.getElementById("traTruocAmt").value), machineNet);
 const pctActual = machineNet > 0 ? Math.round((prepay / machineNet) * 100) : 0;
 const loan = machineNet - prepay;
+let bhkvFee = 0, bhkvRt = 0, bhkvBase = 0;
+if (bhkvOn && loan > 0) {
+bhkvRt = bhkvRate(months);
+bhkvBase = Math.max(loan, 5000000);
+bhkvFee = apGiam("BHKV", Math.round(bhkvBase * bhkvRt / 100));
+cashExtra += bhkvFee;
+}
+document.getElementById("bhkvRow").classList.toggle("hidden", !(bhkvOn && loan > 0));
+document.getElementById("lblBhkv").innerText = `BHKV ${String(bhkvRt).replace(".", ",")}% × ${fmtMoney(bhkvBase)}${loan < 5000000 ? " (tối thiểu 5 triệu)" : ""}${months > 12 ? " ⚠ >12T tạm áp 3,5%" : ""}${nhanGiam("BHKV")}:`;
+document.getElementById("sumBhkv").innerText = fmtMoney(bhkvFee);
 const upfront = lamTron(prepay + cashExtra);
 const monthly = lamTron((loan / months) + (loan * (rate / 100)) + feeTh);
 grandTotal = upfront + (monthly * months);
@@ -791,6 +852,8 @@ grandTotal = null;
 gopBox.classList.add("hidden");
 }
 document.getElementById("sumGrandTotal").innerText = grandTotal === null ? "—" : fmtMoney(grandTotal);
+document.getElementById("stickyTotal").innerText = grandTotal === null ? "—" : fmtMoney(grandTotal);
+document.getElementById("stickySub").innerText = (isGopEnabled && cashTotal > 0) ? "Trả ngay " + document.getElementById("sumPrepay").innerText.replace(/ \(\+.*$/, "") + " · Góp " + document.getElementById("sumMonthly").innerText : "Thanh toán tiền mặt";
 document.getElementById("sumDiff").innerText = grandTotal === null ? "—" : fmtMoney(grandTotal - cashTotal);
 }
 function openMissingGroupsModal() { document.getElementById("missingModal").classList.remove("hidden"); }
@@ -813,6 +876,8 @@ cfg.apiUrl = document.getElementById("cfgApiUrl").value.trim();
 cfg.password = document.getElementById("cfgNewPwd").value.trim() || "1234";
 cfg.giam = Object.fromEntries(MA_BH.map(c => [c, Math.min(100, Math.max(0, Number(document.getElementById("giam_" + c).value) || 0))]));
 localStorage.setItem("tv_cfg_v2", JSON.stringify(cfg));
+try { localStorage.setItem("tv_setup_done", "1"); } catch (e) {}
+firstRunCheck();
 document.getElementById("settingsModal").classList.add("hidden");
 recalcCurrent();
 renderSummary();
@@ -1005,6 +1070,13 @@ recalcCurrent();
 initApp();
 onNtcChange();
 syncFromGoogleSheet();
+
+function firstRunCheck() {
+let done = false; try { done = localStorage.getItem("tv_setup_done") === "1"; } catch (e) {}
+document.getElementById("firstRun").classList.toggle("hidden", done);
+return done;
+}
+if (!firstRunCheck()) setTimeout(openSettings, 100);
 </script>
 </body>
 </html>
